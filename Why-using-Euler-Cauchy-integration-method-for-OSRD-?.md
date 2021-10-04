@@ -3,6 +3,7 @@
 Euler's method applied to the integration of a train's equation of motion is :
 
 ![f1]
+
 ![f2]
 
 With :
@@ -12,5 +13,10 @@ With :
 
 ## With distance steps
 
+Insted of using a time step dt, we separate the calculation with distance steps h. So using the time integration equations above, knowing x<sub>n+1</sub>-x<sub>n</sub>=h, we have :
+
+![f3]
+
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\gamma_{n}dt%2Bv_{n}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=x_{n%2B1}=\frac{1}{2}\gamma_{n}dt^{2}%2Bv_{n}dt%2Bx_{n}
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=dt=-\frac{v_n}{\gamma_n}+\sqrt{\frac{v_n}{\gamma_n}^2}
