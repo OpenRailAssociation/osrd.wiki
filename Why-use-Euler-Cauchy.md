@@ -69,7 +69,7 @@ Different integration methods could have replaced the basic Euler integration in
 * Adams 2
 * Adams 3
 
-All the explainations about these methods can be found in [this document](./documents/euler-cauchy/MethodesNumeriques_EricGoncalves.png), and the python code used for the simulation is [here](./code/euler-cauchy/Tests_precision.py).
+All the explainations about these methods can be found in [this document](./documents/euler-cauchy/MethodesNumeriques_EricGoncalves.pdf), and the python code used for the simulation is [here](./code/euler-cauchy/Tests_precision.py).
 
 The simulation was made using a 2TGVDAZYEUM accelerating on a flat straight line. The integration was time-wise and not distance-wise, because it was much faster to implement. The time step was 1s for all curves, except the reference one, that was simulate with Euler's method and a time step of 0.1s. Here is the resulting absolute error vs time curve : 
 
