@@ -75,6 +75,8 @@ The simulation was made using a 2TGVDAZYEUM accelerating on a flat straight line
 
 ![Precision of different methods with same step h](./images/euler-cauchy/precisions_h_equivalent.png)
 
+**Absolute error vs time**
+
 It immediately appears that Nystrom's method shows a weird oscillating and diverging behaviour, and Euler's method is about one order of magnitude less precise than the three others. But because precision is not the only important indicator, the calculation time of each method has been measured, and this is what we get for the same entry parameters : 
 
 So Euler and Nystrom have the same order of magnitude of time calculation, then Euler-Cauchy and Adams 2 are about twice slower, and Adams 3 is about three times slower. These results have been verified on much longer simulation, and the ratios 2 and 3 are maintained.
