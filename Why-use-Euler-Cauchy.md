@@ -75,7 +75,7 @@ The simulation was made using a 2TGVDAZYEUM accelerating on a flat straight line
 
 ![Precision of different methods with same step h](./images/euler-cauchy/precisions_h_equivalent.png)
 
-It immediately appears that Nystrom's method shows a weird oscillating and diverging behaviour, and Euler's method is about one order of magnitude less precise than the three others. But because precision is not the only important indicator, the calculation time of each method has been measured, and this is what we get for the same entry parameters : 
+It immediately appears that Nystrom's method shows a weird oscillating and diverging behaviour, and Euler's method is about one order of magnitude less precise than the three others. But because precision is not the only important indicator, the calculation time of each method has been measured, and this is what we get for the same entry parameters (values are in seconds) : 
 
 ![Calculation time of different methods with same step h](./images/euler-cauchy/time_h_equivalent.png)
 
