@@ -69,13 +69,13 @@ Different integration methods could have replaced the basic Euler integration in
 * Adams 2
 * Adams 3
 
-All the explainations about these methods can be found in this document.
+All the explainations about these methods can be found in this document, and the python code used for the simulation is here.
 
-The simulation was made using a 2TGVDAZYEUM accelerating on a flat straight line. The integration was time-wise and not distance-wise, because it was much faster to implement. The time step was 1s for all curves, except the reference, that was simulate with Euler's method and a time step of 0.1s. Here is the resulting error vs time curve : 
+The simulation was made using a 2TGVDAZYEUM accelerating on a flat straight line. The integration was time-wise and not distance-wise, because it was much faster to implement. The time step was 1s for all curves, except the reference one, that was simulate with Euler's method and a time step of 0.1s. Here is the resulting error vs time curve : 
 
 It immediately appears that Nystrom's method shows a weird oscillating and diverging behaviour, and Euler's method is about one order of magnitude less precise than the three others. But because precision is not the only important indicator, the calculation time of each method has been measured, and this is what we get for the same entry parameters : 
 
-So Euler and Nystrom have the same order of magnitude of time calculation, then Euler-Cauchy and Adams 2 are about twice slower, and Adams 3 is about three times slower. These results have been verified on much longer simulation, and the ratios 2 and 3 are basically the same.
+So Euler and Nystrom have the same order of magnitude of time calculation, then Euler-Cauchy and Adams 2 are about twice slower, and Adams 3 is about three times slower. These results have been verified on much longer simulation, and the ratios 2 and 3 are maintained.
 Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, and the time step of Adams 3 by 3, here are the precision curves and calculation times : 
 
 ## Main problems solved
