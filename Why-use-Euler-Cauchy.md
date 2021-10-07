@@ -86,7 +86,7 @@ To be calculated.
 Different integration methods could have replaced the basic Euler integration in OSRD's algorithm. In order to decide which method would suit best, a study about precision and calculation speed of different methods has been run. That study compared the following methods : 
 * Euler
 * Euler-Cauchy
-* Nystrom
+* Runge-Kutta 4
 * Adams 2
 * Adams 3
 
