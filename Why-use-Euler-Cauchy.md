@@ -136,4 +136,8 @@ Euler-Cauchy method integrated over distance rather than time, in opposition to 
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl=\gamma=\frac{\gamma_n(v_n)%2B\gamma_{n%2B1}(v^*_{n%2B1})}{2}
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\gamma+dt%2Bv_{n}
 [f9]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\sqrt{v_n^2%2B2h\gamma}
-[f9]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=v_{n}%2B\frac{h}{6}(k_1%2B2k_2%2B2k_3%2Bk_4)
+[f10]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=v_{n}%2B\frac{h}{6}(k_1%2B2k_2%2B2k_3%2Bk_4)
+[f11]: http://chart.apis.google.com/chart?cht=tx&chl=k_1=\gamma_n(v_n)
+[f12]: http://chart.apis.google.com/chart?cht=tx&chl=k_2=\gamma_{n%2B\frac{1}{2}}(v_n%2B\frac{h}{2}k_1)
+[f13]: http://chart.apis.google.com/chart?cht=tx&chl=k_3=\gamma_{n%2B\frac{1}{2}}(v_n%2B\frac{h}{2}k_2)
+[f14]: http://chart.apis.google.com/chart?cht=tx&chl=k_4=\gamma_{n%2B1}(v_n%2Bhk_3)
