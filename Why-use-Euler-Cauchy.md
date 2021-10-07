@@ -75,19 +75,9 @@ With :
 
 ![f14] (14)
 
-It works the same way as Euler's method, but replacing the acceleration at step n by the mean value of the acceleration between step n and an approximate step n+1.
-
 ## With distance steps
 
-Same thing as Euler's method, knowing _x<sub>n+1</sub>-x<sub>n</sub>=h_, we get :
-
-![f9] (9)
-
-With : 
-
-![f7]
-
-![f6]
+To be calculated.
 
 # Why using Euler-Cauchy method ?
 
