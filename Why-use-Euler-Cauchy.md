@@ -58,6 +58,37 @@ With :
 
 ![f6]
 
+# RK4 method
+
+## With time steps
+Runge-Kutta 4 method applied to the integration of a train's equation of motion is :
+
+![f10] (10)
+
+With : 
+
+![f11] (11) 
+
+![f12] (12)
+
+![f13] (13) 
+
+![f14] (14)
+
+It works the same way as Euler's method, but replacing the acceleration at step n by the mean value of the acceleration between step n and an approximate step n+1.
+
+## With distance steps
+
+Same thing as Euler's method, knowing _x<sub>n+1</sub>-x<sub>n</sub>=h_, we get :
+
+![f9] (9)
+
+With : 
+
+![f7]
+
+![f6]
+
 # Why using Euler-Cauchy method ?
 
 ## Precision & calculation speed study
@@ -105,3 +136,4 @@ Euler-Cauchy method integrated over distance rather than time, in opposition to 
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl=\gamma=\frac{\gamma_n(v_n)%2B\gamma_{n%2B1}(v^*_{n%2B1})}{2}
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\gamma+dt%2Bv_{n}
 [f9]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\sqrt{v_n^2%2B2h\gamma}
+[f9]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=v_{n}%2B\frac{h}{6}(k_1%2B2k_2%2B2k_3%2Bk_4)
