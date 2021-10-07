@@ -86,6 +86,8 @@ Because all methods' time calculation are linearely dependant on the time step, 
 
 ![Calculation time of different methods with about same calculation time](./images/euler-cauchy/time_time_equivalent.png)
 
+After a certain time, RK4 tends to be the most precise method, slightly more accurate than Euler-Cauchy, and still way more accurate than Euler's method.
+
 ## Main problems solved
 
 Euler-Cauchy method integrated over distance rather than time, in opposition to a simple Euler's method, is a good solution to our needs : 
