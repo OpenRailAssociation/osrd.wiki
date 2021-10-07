@@ -51,9 +51,12 @@ def pas_euler_cauchy(system, h, tn, Yn):
     deriv_mid = system(Y_mid, tn + h)
     return Yn + (h / 2) * (deriv + deriv_mid)
 
-def pas_nystrom(system, h, tn, Yn, Yn_1):
-    deriv = system(Yn, tn)
-    return Yn_1 + 2 * h * deriv
+def pas_RK4(system, h, tn, Yn):
+    k1 = system(Yn, tn)
+    k2 = system(Yn + (h/2) * k1, tn + h/2)
+    k3 = system(Yn + (h/2) * k2, tn + h/2)
+    k4 = system(Yn + h * k3, tn + h)
+    return Yn + (h/6) * (k1 + 2 * k2 + 2 * k3 + k4)
 
 def pas_adams(system, h, tn, Yn, tn_1, Yn_1):
     deriv_n = system(Yn, tn)
@@ -91,23 +94,17 @@ def euler_cauchy(system, Yi, T, h):
     return (numpy.array(liste_t), numpy.array(liste_y))
 
 
-def nystrom(system, Yi, T, h):
-    Y0 = Yi
+def RK4(system, Yi, T, h):
+    Y = Yi
     t = 0.0
-    tableau_y = numpy.array([Y0])
-    tableau_t = numpy.array([t])
-    Y1 = pas_euler(system, h, t, Y0)
-    t += h
-    tableau_y = numpy.append(tableau_y, [Y1], axis=0)
-    tableau_t = numpy.append(tableau_t, t)
+    liste_y = [Y]
+    liste_t = [t]
     while t<T-h:
-        Y2 = pas_nystrom(system, h, t, Y1, Y0)
+        Y = pas_RK4(system, h, t, Y)
         t += h
-        tableau_y = numpy.append(tableau_y, [Y2], axis=0)
-        tableau_t = numpy.append(tableau_t, t)
-        Y0 = Y1
-        Y1 = Y2
-    return (tableau_t, tableau_y)
+        liste_y.append(Y)
+        liste_t.append(t)
+    return (numpy.array(liste_t), numpy.array(liste_y))
 
 def adams(system, Yi, T, h):
     Y0 = Yi
@@ -167,9 +164,9 @@ start = end
 end = time.time()
 print("Euler Cauchy: %f"%(end-start))
 start = end
-(t_nys, tab_y_nys) = nystrom(oscillateur, Yi, T, h)
+(t_rk4, tab_y_rk4) = RK4(oscillateur, Yi, T, h)
 end = time.time()
-print("Nystrom : %f"%(end-start))
+print("RK4 : %f"%(end-start))
 start = end
 (t_ad, tab_y_ad) = adams(oscillateur, Yi, T, h)
 end = time.time()
@@ -182,7 +179,7 @@ start = end
 x_ref, v_ref = tab_y_ref[:,0], tab_y_ref[:,1]
 x, v = tab_y[:, 0], tab_y[:, 1]
 x_c, v_c = tab_y_c[:, 0], tab_y_c[:, 1]
-x_nys, v_nys = tab_y_nys[:, 0], tab_y_nys[:, 1]
+x_rk4, v_rk4 = tab_y_rk4[:, 0], tab_y_rk4[:, 1]
 x_ad, v_ad = tab_y_ad[:, 0], tab_y_ad[:, 1]
 x_ad3, v_ad3 = tab_y_ad3[:, 0], tab_y_ad3[:, 1]
 
@@ -190,12 +187,12 @@ plt.figure(figsize=(15, 9))
 plt.plot(t_ref, x_ref, label='ref', color='k')
 plt.plot(t, x, label='euler 1')
 plt.plot(t_c, x_c, label='euler cauchy')
-plt.plot(t_nys, x_nys, label='nystrom 2')
+plt.plot(t_rk4, x_rk4, label='RK4')
 plt.plot(t_ad, x_ad, label='adams 2')
 plt.plot(t_ad3, x_ad3, label='adams 3')
-plt.xlabel('t')
-plt.ylabel('y[0]')
-plt.title('h=%f'%(h))
+plt.xlabel('time')
+plt.ylabel('distance')
+plt.title('Distance vs time - h=%f'%(h))
 plt.grid()
 plt.legend(loc='upper right')
 
@@ -203,29 +200,30 @@ plt.figure(figsize=(15, 9))
 plt.plot(t_ref, v_ref, label='ref', color='k')
 plt.plot(t, v, label='euler 1')
 plt.plot(t_c, v_c, label='euler cauchy')
-plt.plot(t_nys, v_nys, label='nystrom 2')
+plt.plot(t_rk4, v_rk4, label='RK4')
 plt.plot(t_ad, v_ad, label='adams 2')
 plt.plot(t_ad3, v_ad3, label='adams 3')
-plt.xlabel('t')
-plt.ylabel('y[0]')
-plt.title('h=%f'%(h))
+plt.xlabel('time')
+plt.ylabel('speed')
+plt.title('Speed vs time - h=%f'%(h))
 plt.grid()
 plt.legend(loc='upper right')
 
 erreur = x - np.interp(t, t_ref, x_ref)
 erreur_c = x_c - np.interp(t_c, t_ref, x_ref)
-erreur_nys = x_nys - np.interp(t_nys, t_ref, x_ref)
+erreur_rk4 = x_rk4 - np.interp(t_rk4, t_ref, x_ref)
 erreur_ad = x_ad - np.interp(t_ad, t_ref, x_ref)
 erreur_ad3 = x_ad3 - np.interp(t_ad3, t_ref, x_ref)
 plt.figure(figsize=(15, 9))
 plt.plot(t, abs(erreur), label='euler 1')
 plt.plot(t_c, abs(erreur_c), label='euler cauchy')
-plt.plot(t_nys, abs(erreur_nys), label='nystrom 2')
+plt.plot(t_rk4, abs(erreur_rk4), label='RK4')
 plt.plot(t_ad, abs(erreur_ad), label='adams 2')
 plt.plot(t_ad3, abs(erreur_ad3), label='adams 3')
+plt.title("Absolute error vs time (h = 1s)")
 plt.yscale("log")
-plt.xlabel('t')
-plt.ylabel('e')
+plt.xlabel('time')
+plt.ylabel('Absolute error |v_method - v_ref|')
 plt.grid()
 plt.legend(loc='lower right')
 plt.show()
