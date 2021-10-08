@@ -77,7 +77,13 @@ With :
 
 ## With distance steps
 
-To be calculated.
+Same thing again, but this time : 
+
+![f9] (9)
+
+With : 
+
+![f15] (15)
 
 # Why using Euler-Cauchy method ?
 
@@ -131,3 +137,4 @@ Euler-Cauchy method integrated over distance rather than time, in opposition to 
 [f12]: http://chart.apis.google.com/chart?cht=tx&chl=k_2=\gamma_{n%2B\frac{1}{2}}(v_n%2B\frac{h}{2}k_1)
 [f13]: http://chart.apis.google.com/chart?cht=tx&chl=k_3=\gamma_{n%2B\frac{1}{2}}(v_n%2B\frac{h}{2}k_2)
 [f14]: http://chart.apis.google.com/chart?cht=tx&chl=k_4=\gamma_{n%2B1}(v_n%2Bhk_3)
+[f15]: http://chart.apis.google.com/chart?cht=tx&chl=\gamma=\frac{1}{6}(k_1%2B2k_2%2B2k_3%2Bk_4)
