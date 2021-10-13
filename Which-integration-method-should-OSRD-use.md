@@ -116,9 +116,11 @@ So Euler-Cauchy and Adams 2 are about twice slower than Euler, Adams 3 is about 
 
 ## Simulation with equivalent calculation time
 
-Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, the time step of Adams 3 by 3, and the time step of RK4 by 4, here are the absolute error vs time curves and calculation times : 
+Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, the time step of Adams 3 by 3, and the time step of RK4 by 4, here are the absolute error vs time curves : 
 
 ![Precision of different methods with about same calculation time](./images/euler-cauchy/precisions_time_equivalent.png)
+
+And here are the calculation times, in seconds : 
 
 ![Calculation time of different methods with about same calculation time](./images/euler-cauchy/time_time_equivalent.png)
 
