@@ -98,7 +98,11 @@ Different integration methods could have replaced the basic Euler integration in
 
 All the explainations about these methods can be found in [this document](./documents/euler-cauchy/MethodesNumeriques_EricGoncalves.pdf), and the python code used for the simulation is [here](./code/euler-cauchy/Tests_precision.py).
 
-The simulation calculates the position and speed of a 2TGVDAZYEUM accelerating on a flat straight line. Here is the [speed-effort curve](./documents/euler-cauchy/TRACTION_2TGVDASYEUM.csv). The integration was time-wise and not distance-wise, because it was much faster to implement. One reference curve was simulated using Euler's method with a 0.1s timestep, then other methods were simulated with a 1s timestep. Then it is possible to simply compare each curve to the reference one, calculating the absolute value of the differenceat each calculated point. Here is the resulting absolute error vs time curve : 
+The simulation calculates the position and speed of a 2TGVDAZYEUM accelerating on a flat straight line. Here is the [speed-effort curve](./documents/euler-cauchy/TRACTION_2TGVDASYEUM.csv). The integration was time-wise and not distance-wise, because it was much faster to implement.
+
+## Simulation with same time steps
+
+One reference curve was simulated using Euler's method with a 0.1s timestep, then other methods were simulated with a 1s timestep. Then it is possible to simply compare each curve to the reference one, calculating the absolute value of the differenceat each calculated point. Here is the resulting absolute error vs time curve : 
 
 ![Precision of different methods with same step h](./images/euler-cauchy/precisions_h_equivalent.png)
 
@@ -109,6 +113,9 @@ But because precision is not the only important indicator, the calculation time 
 ![Calculation time of different methods with same step h](./images/euler-cauchy/time_h_equivalent.png)
 
 So Euler-Cauchy and Adams 2 are about twice slower than Euler, Adams 3 is about three times slower, and RK4 is about four times slower. These results have been verified on much longer simulation, and the ratios 2 and 3 are maintained.
+
+## Simulation with equivalent calculation time
+
 Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, the time step of Adams 3 by 3, and the time step of RK4 by 4, here are the absolute error vs time curves and calculation times : 
 
 ![Precision of different methods with about same calculation time](./images/euler-cauchy/precisions_time_equivalent.png)
@@ -116,6 +123,12 @@ Because all methods' time calculation are linearely dependant on the time step, 
 ![Calculation time of different methods with about same calculation time](./images/euler-cauchy/time_time_equivalent.png)
 
 After a certain time, RK4 tends to be the most precise method, slightly more accurate than Euler-Cauchy, and still way more accurate than Euler's method.
+
+# Why keeping Runge-Kutta 4
+
+## Conclusions from the previous study
+
+The precision & calculation speed study presented above shows that RK4 and Euler-Cauchy would be good candidates to replace Euler's algorithm in OSRD : both are fast, precise, and fairly easy to implement as they only do calculation within one current step. **It has been decided that OSRD will use Runge-Kutta 4 method because it is slighlty more precise than Euler-Cauchy and it is a well-know method for this type of calculation, so very suitable for an open-source simulator.**
 
 ## Main problems solved
 
