@@ -85,7 +85,7 @@ With :
 
 ![f15] (15)
 
-# Why using Euler-Cauchy method ?
+# Which method should OSRD use ?
 
 ## Precision & calculation speed study
 
@@ -119,11 +119,10 @@ After a certain time, RK4 tends to be the most precise method, slightly more acc
 
 ## Main problems solved
 
-Euler-Cauchy method integrated over distance rather than time, in opposition to a simple Euler's method, is a good solution to our needs : 
+Runge-Kutta 4 method, in opposition to a simple Euler's method, is a good solution to our needs : 
 
 * it allows anticipating future directive changes, as we calculate an estimate next step every time to compute its corresponding acceleration
-* as we integrate over distance, the influence of the speed controllers is directly calculated
-* it is more precise, allowing for bigger integration steps, hence less data points
+* it is more precise for the same calculation time, allowing for bigger integration steps, hence less data points adn faster calculation time
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\gamma_{n}(v_n)dt%2Bv_{n}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=x_{n%2B1}=\frac{1}{2}\gamma_{n}(v_n)dt^{2}%2Bv_{n}dt%2Bx_{n}
