@@ -96,21 +96,21 @@ Different integration methods could have replaced the basic Euler integration in
 * Adams 2
 * Adams 3
 
-All the explainations about these methods can be found in [this document](./documents/euler-cauchy/MethodesNumeriques_EricGoncalves.pdf), and the python code used for the simulation is [here](./code/euler-cauchy/Tests_precision.py).
+All the explainations about these methods can be found in [this document](./documents/integration/MethodesNumeriques_EricGoncalves.pdf), and the python code used for the simulation is [here](./code/integration/Tests_precision.py).
 
-The simulation calculates the position and speed of a 2TGVDAZYEUM accelerating on a flat straight line. Here is the [speed-effort curve](./documents/euler-cauchy/TRACTION_2TGVDASYEUM.csv). The integration was time-wise and not distance-wise, because it was much faster to implement.
+The simulation calculates the position and speed of a 2TGVDAZYEUM accelerating on a flat straight line. The integration was time-wise and not distance-wise, because it was much faster to implement.
 
 ## Simulation with same time steps
 
-One reference curve was simulated using Euler's method with a 0.1s timestep, then other methods were simulated with a 1s timestep. Then it is possible to simply compare each curve to the reference one, calculating the absolute value of the differenceat each calculated point. Here is the resulting absolute error vs time curve : 
+One reference curve was simulated using Euler's method with a 0.1s timestep, then other methods were simulated with a 1s timestep. Then it is possible to simply compare each curve to the reference one, calculating the absolute value of the difference at each calculated point. Here is the resulting absolute error vs time curve : 
 
-![Precision of different methods with same step h](./images/euler-cauchy/precisions_h_equivalent.png)
+![Precision of different methods with same step h](./images/integration/precisions_h_equivalent.png)
 
 It immediately appears that Euler's method is about one order of magnitude less precise than the four others. Every curve has a peak where the precision is extremely high (error extremely low), explained by the fact that all curves start slightly above the reference one, cross it at a point and end up slightly under, or vice-versa.
 
 But because precision is not the only important indicator, the calculation time of each method has been measured, and this is what we get for the same entry parameters (values are in seconds) : 
 
-![Calculation time of different methods with same step h](./images/euler-cauchy/time_h_equivalent.png)
+![Calculation time of different methods with same step h](./images/integration/time_h_equivalent.png)
 
 So Euler-Cauchy and Adams 2 are about twice slower than Euler, Adams 3 is about three times slower, and RK4 is about four times slower. These results have been verified on much longer simulation, and the ratios 2 and 3 are maintained.
 
@@ -118,11 +118,11 @@ So Euler-Cauchy and Adams 2 are about twice slower than Euler, Adams 3 is about 
 
 Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, the time step of Adams 3 by 3, and the time step of RK4 by 4, here are the absolute error vs time curves : 
 
-![Precision of different methods with about same calculation time](./images/euler-cauchy/precisions_time_equivalent.png)
+![Precision of different methods with about same calculation time](./images/integration/precisions_time_equivalent.png)
 
 And here are the calculation times, in seconds : 
 
-![Calculation time of different methods with about same calculation time](./images/euler-cauchy/time_time_equivalent.png)
+![Calculation time of different methods with about same calculation time](./images/integration/time_time_equivalent.png)
 
 After a certain time, RK4 tends to be the most precise method, slightly more accurate than Euler-Cauchy, and still way more accurate than Euler's method.
 
