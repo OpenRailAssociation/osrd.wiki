@@ -102,7 +102,7 @@ The simulation calculates the position and speed of a 2TGVDAZYEUM accelerating o
 
 ## Simulation with same time steps
 
-One reference curve was simulated using Euler's method with a 0.1s timestep, then other methods were simulated with a 1s timestep. Then it is possible to simply compare each curve to the reference one, calculating the absolute value of the difference at each calculated point. Here is the resulting absolute error vs time curve : 
+One reference curve was simulated using Euler's method with a 0.1s timestep, then other methods were simulated with a 1s timestep. Then it is possible to simply compare each curve to the reference one, calculating the absolute value of the difference at each calculated point. Here is the resulting absolute error of the train's position over its travelled distance : 
 
 ![Precision of different methods with same step h](./images/integration/precisions_h_equivalent.png)
 
@@ -116,7 +116,7 @@ So Euler-Cauchy and Adams 2 are about twice slower than Euler, Adams 3 is about 
 
 ## Simulation with equivalent calculation time
 
-Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, the time step of Adams 3 by 3, and the time step of RK4 by 4, here are the absolute error vs time curves : 
+Because all methods' time calculation are linearely dependant on the time step, it is quite easy to compare precision for about the same calculation time. Multiplying the time step of Euler-Cauchy and Adams 2 by 2, the time step of Adams 3 by 3, and the time step of RK4 by 4, here are the resulting absolute error curves : 
 
 ![Precision of different methods with about same calculation time](./images/integration/precisions_time_equivalent.png)
 
