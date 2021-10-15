@@ -137,7 +137,7 @@ The precision & calculation speed study presented above shows that RK4 and Euler
 Runge-Kutta 4 method, in opposition to a simple Euler's method, is a good solution to our needs : 
 
 * it allows anticipating future directive changes, as we calculate an estimate next step every time to compute its corresponding acceleration
-* it is more precise for the same calculation time, allowing for bigger integration steps, hence less data points adn faster calculation time
+* it is more precise for the same calculation time, allowing for bigger integration steps, hence less data points and faster calculation time
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=v_{n%2B1}=\gamma_{n}(v_n)dt%2Bv_{n}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=x_{n%2B1}=\frac{1}{2}\gamma_{n}(v_n)dt^{2}%2Bv_{n}dt%2Bx_{n}
