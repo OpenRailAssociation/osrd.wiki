@@ -1,3 +1,7 @@
+# Introduction
+
+OSRD, as a train operation simulator, needs to be able to simulate the physics behind a train journey. The acceleration of the train being impacted by many different factor that change along the path (slope, curvature, motor traction force...), the simulation needs to be sepatated in steps small enough to consider all these factors as constant, and then use Newton's equation of motion to calculate the train's displacement and speed. The easiest way to compute this is to use Euler's Method, however it comes with a certain number of drawbacks. This article will explain Euler's method, why it does not suit OSRD's needs, and which integration method should be used to replace it.
+
 # Euler's method
 ## With time steps
 Euler's method applied to the integration of a train's equation of motion is :
