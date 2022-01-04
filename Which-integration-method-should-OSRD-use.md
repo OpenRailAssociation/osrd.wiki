@@ -31,10 +31,10 @@ And then simply :
 
 # Why Euler's method using time integration doesn't suit our needs ?
 
-Euler's integration method has a certain number of issues:
+Euler's integration method over time has a certain number of issues:
 
+* because we integrate over time, we can only retrieve the conditions of the starting point of the integration step (slope, infrastructure parameters, etc) because we don't know where it ends
 * it doesn't allow anticipating future directive changes: we can only react by comparing the current state of the train to what it's supposed to be
-* as we integrate over time and speed controllers work over space, we can only gather information about the starting point of the integration step: we don't know where it ends
 * the current method generates a lot of data, as there are a lot of integration steps
 
 # Euler-Cauchy method
