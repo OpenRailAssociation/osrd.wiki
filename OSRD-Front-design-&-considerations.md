@@ -5,13 +5,17 @@
 We should separate store along applications separation. Simply reflect tree structure inside front store, as a best effort, when it's possible and useful.
 So today the following tree structure: 
 
-`main/` _All that is common to the whole project (fullscreen, dark modes, global user preferences for interface cosmetics), all that is **general**._
-
 ```
-applications/
-  operationalStudies/
-  stdcm/
-  editor/
+reducers/
+
+  common/
+    All that is common to the whole project (fullscreen, dark modes, global user preferences for interface cosmetics), all that is general (main, etc.).
+
+  applications/
+    operationalStudies/
+    stdcm/
+    editor/
+    map/
 ```
 
 **Very important**: no dependency of store's variables from one application to another, a set of reducers linked to an application must be used only by this application.
